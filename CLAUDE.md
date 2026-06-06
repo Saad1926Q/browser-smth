@@ -34,3 +34,5 @@ should drop as training progresses while task success holds or improves.
 - **Parallel rollouts:** Modal
 - **SFT + RL training:** Prime Intellect Lab (GRPO)
 - **Experiment tracking:** Weights & Biases
+
+Use uv for Python.
