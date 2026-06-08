@@ -1,7 +1,7 @@
-# Browser Smth Smth
+# RL Browser Agent with Sparse Frontier Advisor
 
-Inspired by the [Fireworks + Harvey blog post on sparse frontier advisors](https://fireworks.ai/blog/open-source-agents-frontier-advisors), in this project I will try to take some of the ideas from the blog and apply them to browser use.
+Inspired by the [Fireworks + Harvey blog post on sparse frontier advisors](https://fireworks.ai/blog/open-source-agents-frontier-advisors), this project applies the worker + advisor pattern to visual web automation using [WebGym](https://huggingface.co/datasets/microsoft/webgym_tasks).
 
-In the blog, they show that a small open-source worker model - given the ability to call a frontier model as a sparse tool - can outperform the frontier model running solo at a fraction of the cost. The worker learns to ask for help only when it genuinely needs it, rather than relying on an expensive model at every step.
+The core question: what kind of specialist does domain-focused RL on a single WebGym domain (Science & Research) produce - and can sparse frontier advisor calls push it further?
 
-The goal here is to apply that same advisor architecture to browser-based tasks, and use it as an opportunity to explore the RL training stack - running rollouts, computing rewards, and training a model to become progressively more self-sufficient over time.
+The setup is a direct ablation: untuned baseline → RL-trained specialist → specialist + frontier advisor as a callable tool. The output is a cost/performance curve across all three, replicating the Fireworks/Harvey result in a browser agent setting.

@@ -18,21 +18,18 @@ Key ideas from the blog:
 
 ## This Project
 
-The goal is to take these ideas and apply them to browser-based task automation.
+Apply the worker + advisor pattern to browser-based task automation using WebGym.
 
-A vision-language worker model will navigate web tasks (MiniWoB++ benchmark),
-with the ability to call a frontier advisor when uncertain. The worker is then
-trained via RL to become progressively more self-sufficient — advisor call rate
-should drop as training progresses while task success holds or improves.
+The goal is a direct ablation: untuned baseline → domain RL-trained specialist → specialist + sparse frontier advisor as a callable tool. Domain is Science & Research. Output is a cost/performance curve across all three configs.
 
 ## Stack
 
-- **Browser environment:** MiniWoB++
-- **Browser automation:** Playwright
-- **Worker model:** Qwen2.5-VL-7B via Fireworks AI
-- **Advisor model:** TBD
-- **Parallel rollouts:** Modal
-- **SFT + RL training:** Prime Intellect Lab (GRPO)
+- **Browser environment:** WebGym (Science & Research domain)
+- **Browser automation:** Playwright via WebGym's Omniboxes rollout system
+- **Worker model:** Qwen3-VL-8B-Instruct, fine-tuned via RL (GRPO / SkyRL)
+- **Advisor model:** Claude Opus or GPT-4o (sparse, callable as a tool)
+- **Inference / benchmarking:** Fireworks AI (for serving the worker model during eval)
+- **Parallel rollouts + training:** Modal (A100/H100)
 - **Experiment tracking:** Weights & Biases
 
 Use uv for Python.
