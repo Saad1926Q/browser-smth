@@ -26,7 +26,7 @@ vllm_cache_vol = modal.Volume.from_name(
     "vllm-cache", create_if_missing=True
 )  # cache some of vLLM’s JIT compilation artifacts in a Modal Volume.
 
-app = modal.App("example-vllm")
+app = modal.App("modal-vllm")
 
 N_GPU = 1
 MINUTES = 60  # seconds
